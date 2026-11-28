@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>HabitFlow — Habit Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/lucide@0.460.0"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand">
+        <div class="brand__logo"><i data-lucide="check-square"></i></div>
+        <div>
+          <h1 class="brand__name">HabitFlow</h1>
+          <p class="brand__date" id="currentDate"></p>
+        </div>
+      </div>
+
+      <div class="topbar__actions">
+        <button class="btn btn--ghost" data-action="export" title="Export JSON backup">
+          <i data-lucide="download" class="text-sky"></i><span class="hide-mobile">Export</span>
+        </button>
+        <button class="btn btn--ghost" data-action="reset" title="Reset to demo habits">
+          <i data-lucide="rotate-ccw" class="text-amber"></i><span class="hide-mobile">Demo</span>
+        </button>
+        <button class="btn btn--primary" data-action="focus-add">
+          <i data-lucide="plus"></i><span>Add</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout">
+
+    <aside class="sidebar">
+      <section class="stats" aria-label="Habit statistics">
+        <article class="card stat" data-stat="daily">
+          <header class="stat__head"><span class="stat__label">Today</span><i data-lucide="check-circle-2" class="stat__icon text-emerald"></i></header>
+          <div class="stat__row"><strong class="stat__value">0%</strong><span class="stat__meta">0/0</span></div>
+          <div class="bar"><div class="bar__fill bar__fill--emerald"></div></div>
+        </article>
+
+        <article class="card stat" data-stat="weekly">
+          <header class="stat__head"><span class="stat__label">Weekly</span><i data-lucide="calendar-days" class="stat__icon text-sky"></i></header>
+          <div class="stat__row"><strong class="stat__value">0%</strong><span class="stat__meta">0/0</span></div>
+          <div class="bar"><div class="bar__fill bar__fill--sky"></div></div>
+        </article>
+
+        <article class="card stat" data-stat="monthly">
+          <header class="stat__head"><span class="stat__label">Monthly</span><i data-lucide="bar-chart-3" class="stat__icon text-emerald"></i></header>
+          <div class="stat__row"><strong class="stat__value">0%</strong><span class="stat__meta">0 logs</span></div>
+          <div class="bar"><div class="bar__fill bar__fill--emerald"></div></div>
+        </article>
+
+        <article class="card stat" data-stat="streak">
+          <header class="stat__head"><span class="stat__label">Top Streak</span><i data-lucide="flame" class="stat__icon text-amber"></i></header>
+          <div class="stat__row"><strong class="stat__value">0d</strong><span class="stat__meta">0 active</span></div>
+          <div class="bar"><div class="bar__fill bar__fill--amber"></div></div>
+        </article>
+      </section>
+
+      <section class="card form-card" aria-labelledby="addTitle">
+        <h2 class="card__title" id="addTitle">New habit</h2>
+        <form id="addHabitForm" class="form">
+          <label class="sr-only" for="habitName">Habit name</label>
+          <input class="field" id="habitName" type="text" maxlength="60" required
+                 placeholder="e.g. Read 20 pages, Run 5km…" autocomplete="off">
+          <div class="form__row">
+            <label class="sr-only" for="habitCategory">Category</label>
+            <select class="field" id="habitCategory"></select>
+            <button class="btn btn--primary" type="submit"><i data-lucide="plus"></i>Add habit</button>
+          </div>
+        </form>
+      </section>
+    </aside>
+
+    <div class="workspace">
+      <section class="card controls" aria-label="View controls">
+        <div class="tabs" role="tablist">
+          <button class="tabs__btn" role="tab" data-action="tab" data-tab="daily"   aria-selected="true">Daily</button>
+          <button class="tabs__btn" role="tab" data-action="tab" data-tab="weekly"  aria-selected="false">Weekly</button>
+          <button class="tabs__btn" role="tab" data-action="tab" data-tab="monthly" aria-selected="false">Monthly</button>
+        </div>
+
+        <div class="period">
+          <button class="icon-btn" data-action="prev" aria-label="Previous period"><i data-lucide="chevron-left"></i></button>
+          <span class="period__label" id="periodLabel" aria-live="polite">Today</span>
+          <button class="icon-btn" data-action="next" aria-label="Next period"><i data-lucide="chevron-right"></i></button>
+          <button class="period__today" id="todayBtn" data-action="today" hidden>Today</button>
+        </div>
+      </section>
+
+      <section class="card tracker" id="tracker" aria-live="polite"></section>
+    </div>
+  </main>
+
+  <dialog class="modal" id="modal">
+    <form method="dialog" class="modal__body">
+      <h3 class="modal__title" id="modalTitle"></h3>
+      <p class="modal__text" id="modalText"></p>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" value="cancel">Cancel</button>
+        <button class="btn" id="modalConfirm" value="confirm"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status">
+    <i data-lucide="check-circle-2" class="text-emerald"></i><span id="toastText"></span>
+  </div>
+
+</body>
+</html>
